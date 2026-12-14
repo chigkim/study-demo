@@ -18,14 +18,54 @@ a.card:hover,a.card:focus-visible{border-color:var(--red);transform:translateY(-
 .card h2{font-size:22px;margin:8px 0}
 .card p{color:var(--dim);margin:0 0 16px}
 .go{color:var(--red);font-weight:600}
-footer{color:var(--dim);font-size:14px;margin-top:56px}
+#video{margin-bottom:36px;scroll-margin-top:16px}
+#video h2{font-size:clamp(24px,4vw,32px);line-height:1.25;margin:6px 0 16px}
+video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#090b13;border-radius:12px}
+.chapters[hidden]{display:none}
+.chapters{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--gold)}
+time{color:var(--gold);font-variant-numeric:tabular-nums;margin-right:6px}
+.meta,footer{color:var(--dim);font-size:14px}
+.meta a{color:var(--ink)}
+footer{margin-top:56px}
+@media(max-width:600px){main{padding:32px 16px}h1{font-size:32px}.lede{margin-bottom:24px}.chapters{display:grid;grid-template-columns:1fr 1fr}button{text-align:left;font-size:14px;padding:6px}time{display:block}}
 </style>
 </head>
 <body>
 <main>
   <div class="eyebrow">Study demos</div>
   <h1>Interactive things to learn from</h1>
-  <p class="lede">Each demo is a single self-contained page that works offline once loaded. Pick one to start.</p>
+  <p class="lede">Watch the lesson, then follow a red blood cell through the interactive models. Both models work offline once loaded.</p>
+  <section id="video" aria-labelledby="lesson">
+    <div class="eyebrow">Maternity nursing · Video · 7:27</div>
+    <h2 id="lesson">Fetal circulation: before the first breath</h2>
+    <video controls playsinline preload="none" poster="video/poster.jpg" width="1600" height="900" aria-labelledby="lesson">
+      <source src="video/fetal-circulation.mp4" type="video/mp4">
+      <track kind="captions" label="English" srclang="en" src="video/english.vtt">
+      <a href="video/fetal-circulation.mp4">Watch the MP4</a>
+    </video>
+    <div class="chapters" role="group" aria-label="Play from chapter" hidden>
+      <button data-start="0"><time datetime="PT0S">0:00</time> Blood flow</button>
+      <button data-start="99.17"><time datetime="PT1M39S">1:39</time> First breaths</button>
+      <button data-start="137.21"><time datetime="PT2M17S">2:17</time> Pulse oximetry</button>
+      <button data-start="181.08"><time datetime="PT3M1S">3:01</time> 3D walkthrough</button>
+      <button data-start="317.67"><time datetime="PT5M18S">5:18</time> MRI atlas</button>
+      <button data-start="357.08"><time datetime="PT5M57S">5:57</time> MRI quiz</button>
+    </div>
+    <p class="meta">AI-generated narration · English captions · <a href="video/fetal-circulation.mp4" download>Download MP4 (94 MB)</a></p>
+  </section>
+  <script>
+    const player = document.querySelector('video');
+    const chapters = document.querySelector('.chapters');
+    chapters.hidden = false;
+    chapters.addEventListener('click', event => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      player.currentTime = Number(button.dataset.start);
+      player.play().catch(() => player.focus());
+    });
+  </script>
   <div class="grid">
     <a class="card" href="fetal-circulation/">
       <div class="eyebrow">Physiology</div>

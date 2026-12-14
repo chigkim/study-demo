@@ -1,9 +1,10 @@
 # Study demos
 
-Interactive, single-file study pages, served with GitHub Pages at https://chigkim.github.io/study-demo/.
+Interactive study pages and a captioned maternity nursing video, served with GitHub Pages at https://chikim.com/study-demo/.
 
 | Demo | Folder |
 | --- | --- |
+| Fetal circulation video (7:27) | `video/` (player in `index.html`) |
 | Fetal circulation | `fetal-circulation/` |
 | Fetal circulation in 3D and MRI | `fetal-circulation-3d/` |
 
