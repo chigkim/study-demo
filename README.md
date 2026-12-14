@@ -5,6 +5,7 @@ Interactive, single-file study pages, served with GitHub Pages at https://chigki
 | Demo | Folder |
 | --- | --- |
 | Fetal circulation | `fetal-circulation/` |
+| Fetal circulation in 3D and MRI | `fetal-circulation-3d/` |
 
 To add a demo, put its page in a new folder as `index.html` and add a card for it in the root `index.html`.
 
