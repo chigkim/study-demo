@@ -40,9 +40,8 @@ footer{margin-top:56px}
   <section id="video" aria-labelledby="lesson">
     <div class="eyebrow">Maternity nursing · Video · 7:27</div>
     <h2 id="lesson">Fetal circulation: before the first breath</h2>
-    <video controls playsinline preload="none" poster="video/poster.jpg" width="1600" height="900" aria-labelledby="lesson">
+    <video controls playsinline preload="none" poster="video/poster.jpg" width="1600" height="900" aria-labelledby="lesson" data-captions="video/english.vtt">
       <source src="video/fetal-circulation.mp4" type="video/mp4">
-      <track kind="captions" label="English" srclang="en" src="video/english.vtt">
       <a href="video/fetal-circulation.mp4">Watch the MP4</a>
     </video>
     <div class="chapters" role="group" aria-label="Play from chapter" hidden>
@@ -57,6 +56,23 @@ footer{margin-top:56px}
   </section>
   <script>
     const player = document.querySelector('video');
+    // iOS Safari will not play a video that has a <track> child (seen on iOS 18.7 and 27.2),
+    // so the captions are read from the VTT file and added from script instead.
+    const seconds = stamp => stamp.split(':').reduce((total, part) => total * 60 + Number(part), 0);
+    fetch(player.dataset.captions)
+      .then(response => response.ok ? response.text() : Promise.reject(response.status))
+      .then(vtt => {
+        const track = player.addTextTrack('captions', 'English', 'en');
+        for (const block of vtt.replace(/\r/g, '').trim().split(/\n{2,}/)) {
+          const lines = block.split('\n');
+          const timing = lines.findIndex(line => line.includes('-->'));
+          if (timing < 0) continue;
+          const [start, end] = lines[timing].split('-->').map(part => seconds(part.trim().split(/\s+/)[0]));
+          track.addCue(new VTTCue(start, end, lines.slice(timing + 1).join('\n')));
+        }
+        track.mode = 'hidden';
+      })
+      .catch(() => {});
     const chapters = document.querySelector('.chapters');
     chapters.hidden = false;
     chapters.addEventListener('click', event => {
